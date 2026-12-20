@@ -65,10 +65,10 @@ app.locals.helpers = {
     if (req.session && req.session.userId) {
       const avatarPath = req.session.avatar_path;
       if (avatarPath) {
-        return `<img src="${avatarPath}" alt="${req.session.username || 'User'}'s Profile" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/images/logo.svg';">`;
+        return `<img src="${avatarPath}" alt="${req.session.username || 'User'}'s Profile" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/images/logo.png';">`;
       }
     }
-    return '<img src="/images/logo.svg" alt="Default Profile" class="w-full h-full object-cover">';
+    return '<img src="/images/logo.png" alt="Default Profile" class="w-full h-full object-cover">';
   },
   getPlatformIcon: function (platform) {
     switch (platform) {
@@ -1364,7 +1364,7 @@ app.post('/api/users/create', isAdmin, upload.single('avatar'), async (req, res)
       });
     }
 
-    let avatarPath = '/images/logo.svg';
+    let avatarPath = '/images/logo.png';
     if (req.file) {
       avatarPath = `/uploads/avatars/${req.file.filename}`;
     }
