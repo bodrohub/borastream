@@ -14,4 +14,4 @@ services:
       - ./public/uploads:/app/public/uploads
     environment:
       - NODE_ENV=production
-    - TZ=Asia/Jakarta 
+      - TZ=Asia/Jakarta 

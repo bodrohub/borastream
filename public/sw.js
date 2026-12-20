@@ -12,7 +12,10 @@ const STATIC_RESOURCES = [
   '/css/styles.css',
   '/js/stream-modal.js',
   
-  '/images/logo.png'
+  '/images/logo.png',
+  '/images/avatar.png',
+  '/images/favicon.png',
+  '/images/banner.png'
 ];
 
 self.addEventListener('install', (event) => {
