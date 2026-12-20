@@ -1,6 +1,6 @@
 <div align="center">
 
-![logo](public/images/logo.svg)
+![logo](public/images/logo.png)
 
 ## BORAstream: Web-Based Multi-Platform Streaming
 
