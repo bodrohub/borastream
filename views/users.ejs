@@ -68,9 +68,9 @@
                       <% if (user.avatar_path) { %>
                         <img src="<%= user.avatar_path %>" alt="<%= user.username %>'s avatar" 
                              class="w-full h-full object-cover" 
-                             onerror="this.onerror=null; this.src='/images/logo.png';">
+                             onerror="this.onerror=null; this.src='/images/avatar.png';">
                       <% } else { %>
-                        <img src="/images/logo.png" alt="Default avatar" class="w-full h-full object-cover">
+                        <img src="/images/avatar.png" alt="Default avatar" class="w-full h-full object-cover">
                       <% } %>
                     </div>
                   </div>
@@ -182,7 +182,7 @@
             <label class="block text-sm font-medium text-gray-300 mb-2">Profile Picture</label>
             <div class="flex items-center space-x-4">
               <div class="h-16 w-16 rounded-full overflow-hidden ring-2 ring-gray-600">
-                <img id="editUserAvatar" src="/images/logo.png" alt="User avatar" class="w-full h-full object-cover">
+                <img id="editUserAvatar" src="/images/avatar.png" alt="User avatar" class="w-full h-full object-cover">
               </div>
               <div>
                 <input type="file" id="editAvatarInput" name="avatar" accept="image/*" class="hidden">
@@ -273,7 +273,7 @@
             <label class="block text-sm font-medium text-gray-300 mb-2">Profile Picture</label>
             <div class="flex items-center space-x-4">
               <div class="h-16 w-16 rounded-full overflow-hidden ring-2 ring-gray-600">
-                <img id="createUserAvatar" src="/images/logo.png" alt="User avatar" class="w-full h-full object-cover">
+                <img id="createUserAvatar" src="/images/avatar.png" alt="User avatar" class="w-full h-full object-cover">
               </div>
               <div>
                 <input type="file" id="createAvatarInput" name="avatar" accept="image/*" class="hidden">
@@ -522,7 +522,7 @@ function openEditModal(userId, username, role, status, avatar, diskLimit) {
   if (avatar && avatar !== 'null') {
     avatarImg.src = `/uploads/avatars/${avatar}`;
   } else {
-    avatarImg.src = '/images/logo.png';
+    avatarImg.src = '/images/avatar.png';
   }
   
   const modal = document.getElementById('editModal');
@@ -542,7 +542,7 @@ function openCreateModal() {
   document.getElementById('createRole').value = 'member';
   document.getElementById('createStatus').value = 'active';
   document.getElementById('createPassword').value = '';
-  document.getElementById('createUserAvatar').src = '/images/logo.png';
+  document.getElementById('createUserAvatar').src = '/images/avatar.png';
   document.getElementById('createAvatarInput').value = '';
   document.getElementById('createDiskLimitValue').value = '';
   document.getElementById('createDiskLimitUnit').value = '1073741824';
@@ -571,7 +571,7 @@ function closeCreateModal() {
   setTimeout(() => {
     modal.classList.add('hidden');
     document.getElementById('createUserForm').reset();
-    document.getElementById('createUserAvatar').src = '/images/logo.png';
+    document.getElementById('createUserAvatar').src = '/images/avatar.png';
   }, 200);
 }
 
