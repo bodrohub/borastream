@@ -4,8 +4,9 @@ const IV_LENGTH = 16;
 const AUTH_TAG_LENGTH = 16; 
 
 function getEncryptionKey() {
-  const secret = process.env.SESSION_SECRET || 'default-secret-key-change-me';
-  return crypto.scryptSync(secret, 'salt', 32);
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error('SESSION_SECRET wajib diisi');
+  return crypto.scryptSync(secret, 'borastream-salt-v1', 32);
 }
 
 function encrypt(text) {
