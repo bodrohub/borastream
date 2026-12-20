@@ -65,10 +65,10 @@ app.locals.helpers = {
     if (req.session && req.session.userId) {
       const avatarPath = req.session.avatar_path;
       if (avatarPath) {
-        return `<img src="${avatarPath}" alt="${req.session.username || 'User'}'s Profile" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/images/default-avatar.jpg';">`;
+        return `<img src="${avatarPath}" alt="${req.session.username || 'User'}'s Profile" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='/images/logo.svg';">`;
       }
     }
-    return '<img src="/images/default-avatar.jpg" alt="Default Profile" class="w-full h-full object-cover">';
+    return '<img src="/images/logo.svg" alt="Default Profile" class="w-full h-full object-cover">';
   },
   getPlatformIcon: function (platform) {
     switch (platform) {
@@ -413,7 +413,7 @@ app.get('/signup', async (req, res) => {
 });
 
 app.post('/signup', upload.single('avatar'), async (req, res) => {
-  const { username, password, confirmPassword, user_role, status } = req.body;
+  const { username, password, confirmPassword } = req.body;
   const recaptchaResponse = req.body['g-recaptcha-response'];
   
   try {
@@ -468,10 +468,10 @@ app.post('/signup', upload.single('avatar'), async (req, res) => {
       });
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       return res.render('signup', {
         title: 'Sign Up',
-        error: 'Password must be at least 6 characters long',
+        error: 'Password must be at least 8 characters long',
         success: null,
         recaptchaSiteKey: recaptchaSettings.hasKeys && recaptchaSettings.enabled ? recaptchaSettings.siteKey : null
       });
@@ -496,8 +496,8 @@ app.post('/signup', upload.single('avatar'), async (req, res) => {
       username,
       password,
       avatar_path: avatarPath,
-      user_role: user_role || 'member',
-      status: status || 'inactive'
+      user_role: 'member',
+      status: 'inactive'
     });
 
     if (newUser) {
@@ -1364,7 +1364,7 @@ app.post('/api/users/create', isAdmin, upload.single('avatar'), async (req, res)
       });
     }
 
-    let avatarPath = '/uploads/avatars/default-avatar.png';
+    let avatarPath = '/images/logo.svg';
     if (req.file) {
       avatarPath = `/uploads/avatars/${req.file.filename}`;
     }
@@ -4286,16 +4286,8 @@ app.put('/api/playlists/:id/videos/reorder', isAuthenticated, [
 });
 
 app.get('/api/donators', async (req, res) => {
-  try {
-    const axios = require('axios');
-    const response = await axios.get('https://donate.youtube101.id/api/donators', {
-      params: { limit: 20 }
-    });
-    res.json(response.data);
-  } catch (error) {
-    console.error('Error fetching donators:', error.message);
-    res.json([]);
-  }
+  // BORAstream tidak mengambil daftar donatur dari layanan pihak asal.
+  res.json([]);
 });
 
 app.get('/api/server-time', (req, res) => {
@@ -4614,7 +4606,7 @@ const server = app.listen(port, '0.0.0.0', async () => {
   }
   
   const ipAddresses = getLocalIpAddresses();
-  console.log(`StreamFlow running at:`);
+  console.log(`BORAstream running at:`);
   if (ipAddresses && ipAddresses.length > 0) {
     ipAddresses.forEach(ip => {
       console.log(`  http://${ip}:${port}`);
