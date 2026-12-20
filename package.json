@@ -1,7 +1,7 @@
 {
-  "name": "streamflow",
-  "version": "2.2.2",
-  "description": "Cloud streaming solution with FFmpeg",
+  "name": "borastream",
+  "version": "1.0.0",
+  "description": "BORAstream - aplikasi live streaming berbasis web untuk VPS oleh Mamang Bora",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
@@ -40,5 +40,12 @@
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
-  }
+  },
+  "author": "Mamang Bora",
+  "homepage": "https://facebook.com/mamangbora",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bodrohub/borastream.git"
+  },
+  "license": "MIT"
 }

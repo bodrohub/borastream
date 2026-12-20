@@ -1,6 +1,7 @@
 MIT License
 
 Copyright (c) 2026 Bang Tutorial
+Copyright (c) 2026 Mamang Bora (BORAstream modifications)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

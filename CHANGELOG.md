@@ -1,6 +1,17 @@
 # Changelog
 
-Semua perubahan penting pada StreamFlow akan didokumentasikan di file ini.
+Semua perubahan penting pada BORAstream akan didokumentasikan di file ini.
+
+---
+
+## v1.0.0 - 2026-12-20
+
+- Rebrand penuh menjadi BORAstream oleh Mamang Bora.
+- Logo, Facebook, GitHub, dan Saweria diganti ke data Mamang Bora.
+- Link medsos dan donasi asal dihapus.
+- Perbaikan keamanan signup dan secret bawaan.
+
+Riwayat di bawah adalah riwayat upstream sebelum rebrand.
 
 ---
 

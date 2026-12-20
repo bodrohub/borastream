@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BORAstream">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#17113a"/>
+      <stop offset="1" stop-color="#062a3a"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2e88"/>
+      <stop offset="0.48" stop-color="#ff6a00"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="18" y="18" width="476" height="476" rx="118" fill="url(#bg)"/>
+  <path d="M18 392 C130 318 210 438 330 366 C404 322 448 330 494 292 L494 494 L18 494 Z" fill="#00e5ff" opacity="0.10"/>
+  <path d="M18 430 C140 360 230 468 350 398 C420 358 460 366 494 336 L494 494 L18 494 Z" fill="#ff2e88" opacity="0.12"/>
+  <circle cx="410" cy="96" r="7" fill="#00e5ff"/>
+  <circle cx="448" cy="132" r="5" fill="#ffc400"/>
+  <circle cx="76" cy="92" r="5" fill="#ff2e88"/>
+  <path d="M338 92a118 118 0 0 1 82 82" fill="none" stroke="url(#cool)" stroke-width="18" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M326 142a66 66 0 0 1 44 44" fill="none" stroke="#00e5ff" stroke-width="16" stroke-linecap="round"/>
+  <path d="M118 104h118c66 0 112 38 112 94 0 37-20 66-52 82 44 13 72 47 72 92 0 64-51 104-128 104H118z" fill="url(#hot)" filter="url(#glow)"/>
+  <path d="M196 178h42c25 0 39 11 39 29s-14 29-39 29h-42zm0 132h50c28 0 44 13 44 35s-16 35-44 35h-50z" fill="#10142e"/>
+  <path d="M318 196l96 72-96 72z" fill="#ffffff"/>
+  <path d="M318 196l96 72-96 72z" fill="none" stroke="#00e5ff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M72 438h116" stroke="url(#cool)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M104 468h72" stroke="url(#hot)" stroke-width="12" stroke-linecap="round"/>
+</svg>
